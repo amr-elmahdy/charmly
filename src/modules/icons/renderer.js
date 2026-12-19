@@ -3,8 +3,8 @@
 // Handles everything related to the /icons endpoint.
 // ============================================================
 
-import icons from '../dist/icons.json' assert { type: 'json' };
-import { escapeAttr } from './shared/utils.js';
+import icons from '../../../dist/icons.json' assert { type: 'json' };
+import { escapeAttr } from '../../shared/utils.js';
 
 // ---- Layout defaults ----
 export const DEFAULT_SIZE = 48;

@@ -21,7 +21,7 @@ import {
   RADIUS_MIN,
   RADIUS_MAX,
   MAX_ICONS,
-} from './icons.js';
+} from './modules/icons/index.js';
 import { generateCard } from './modules/cards/index.js';
 import { fetchImageAsDataUri } from './modules/cards/image-fetcher.js';
 

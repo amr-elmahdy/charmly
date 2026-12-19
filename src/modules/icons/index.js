@@ -1,0 +1,15 @@
+export {
+  buildSvg,
+  DEFAULT_SIZE,
+  DEFAULT_GAP,
+  DEFAULT_RADIUS,
+  DEFAULT_BG,
+  DEFAULT_BGCOLOR,
+  SIZE_MIN,
+  SIZE_MAX,
+  GAP_MIN,
+  GAP_MAX,
+  RADIUS_MIN,
+  RADIUS_MAX,
+  MAX_ICONS,
+} from './renderer.js';
