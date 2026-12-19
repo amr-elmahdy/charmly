@@ -23,7 +23,7 @@ Closes #
 
 - [ ] New icon(s)
 - [ ] Icon fix (viewBox, colors, broken SVG)
-- [ ] Bug fix in code (`src/worker.js`, `src/icons.js`, `src/utils.js`, `src/card/`)
+- [ ] Bug fix in code (`src/worker.js`, `src/modules/icons/renderer.js`, `src/shared/utils.js`, `src/modules/cards/`)
 - [ ] New feature (parameter, widget, endpoint)
 - [ ] Refactor (no behavior change)
 - [ ] Performance improvement
