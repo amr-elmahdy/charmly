@@ -27,35 +27,7 @@ import { fetchImageAsDataUri } from './modules/cards/image-fetcher.js';
 
 import { svgHeaders } from './shared/http.js';
 
-// Rate limiting
-const RATE_LIMIT_MAX = 100;
-const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_CLEANUP_MS = 5 * 60_000;
-
-const rateLimitStore = new Map();
-let lastCleanup = Date.now();
-
-function cleanupRateLimitStore(now) {
-  if (now - lastCleanup < RATE_LIMIT_CLEANUP_MS) return;
-  for (const [ip, entry] of rateLimitStore) {
-    if (now - entry.windowStart > RATE_LIMIT_WINDOW_MS) {
-      rateLimitStore.delete(ip);
-    }
-  }
-  lastCleanup = now;
-}
-
-function isRateLimited(ip) {
-  const now = Date.now();
-  cleanupRateLimitStore(now);
-  const entry = rateLimitStore.get(ip);
-  if (!entry || now - entry.windowStart > RATE_LIMIT_WINDOW_MS) {
-    rateLimitStore.set(ip, { count: 1, windowStart: now });
-    return false;
-  }
-  entry.count += 1;
-  return entry.count > RATE_LIMIT_MAX;
-}
+import { checkRateLimit } from './middleware/rate-limit.js';
 
 // Query param with short alias
 function getParam(params, fullName, shortName) {
