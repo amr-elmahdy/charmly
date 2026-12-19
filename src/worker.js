@@ -43,7 +43,9 @@ export default {
   async fetch(request) {
     const url = new URL(request.url);
     
-    // Rate limiting
+    import { handleCard } from './routes/card.route.js';
+
+// Rate limiting
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
     if (isRateLimited(ip)) {
       return new Response('Too Many Requests', {
@@ -56,55 +58,8 @@ export default {
     }
     
     // Route: /card
-    if (url.pathname === '/card') {
-      const title = (getParam(url.searchParams, 'title', 't') || '').trim();
-      const size = getParam(url.searchParams, 'size', 's');
-      const imageSize = getParam(url.searchParams, 'imagewidth', 'iw');
-      const corner = getParam(url.searchParams, 'corner', 'co');
-      const colour = getParam(url.searchParams, 'colour', 'c');
-      const img = (url.searchParams.get('img') || '').trim();
-      const imgmerge = getParam(url.searchParams, 'imagermerge', 'im');
-      const tr = getParam(url.searchParams, 'topright', 'tr');
-      const br = getParam(url.searchParams, 'bottomright', 'br');
-      const bl = getParam(url.searchParams, 'bottomleft', 'bl');
-      const desc = (getParam(url.searchParams, 'desc', 'd') || '').trim();
-      const titleColor = getParam(url.searchParams, 'titlecolor', 'tc');
-      const titleLine = getParam(url.searchParams, 'titleline', 'tl');
-      const descColor = getParam(url.searchParams, 'desccolor', 'dc');
-      const descSize = getParam(url.searchParams, 'descsize', 'ds');
-      let finalImageUrl = img;
-      if (!img.startsWith('data:')) {
-        const dataUri = await fetchImageAsDataUri(img);
-        if (dataUri) finalImageUrl = dataUri;
-      }
-      const result = await generateCard({
-        title,
-        desc,
-        size,
-        imageSize,
-        corner,
-        colour,
-        img: finalImageUrl,
-        imgmerge,
-        titleColor,
-        titleLine,
-        descColor,
-        descSize,
-        tr,
-        br,
-        bl,
-      });
-      
-      if (result.error) {
-        return new Response(result.error, {
-          status: 400,
-          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-        });
-      }
-      
-      return new Response(result.svg, { headers: svgHeaders(60) });
-    }
-    
+    if (url.pathname === '/card') return handleCard(url);
+
     // Route: /icons
     if (url.pathname === '/icons') {
       const iParam = url.searchParams.get('i') || '';
