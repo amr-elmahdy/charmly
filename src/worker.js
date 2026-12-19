@@ -22,8 +22,8 @@ import {
   RADIUS_MAX,
   MAX_ICONS,
 } from './icons.js';
-import { generateCard } from './card/index.js';
-import { fetchImageAsDataUri } from './card/image-fetcher.js';
+import { generateCard } from './modules/cards/index.js';
+import { fetchImageAsDataUri } from './modules/cards/image-fetcher.js';
 
 // Rate limiting
 const RATE_LIMIT_MAX = 100;

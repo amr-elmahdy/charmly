@@ -6,7 +6,7 @@
 // generateCard is now async because it may call the GitHub API.
 // ============================================================
 
-import { escapeXml, interpolateHex } from '../shared/utils.js';
+import { escapeXml, interpolateHex } from '../../shared/utils.js';
 import { parseColors } from './colors.js';
 import { renderImage, validateMergeMode } from './image.js';
 import {

@@ -2,7 +2,7 @@
 // Card image module
 // ============================================================
 
-import { escapeXml } from '../shared/utils.js';
+import { escapeXml } from '../../shared/utils.js';
 import { CARD_HEIGHT } from './layout.js';
 
 // Merge modes
