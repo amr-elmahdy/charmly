@@ -55,7 +55,7 @@ charmly/
 │   ├── icons.js             # Icons endpoint
 │   ├── utils.js             # Shared helpers
 │   └── worker.js            # Cloudflare Worker entry point
-├── build-icons.js           # Builds dist/icons.json
+├── scripts/build-icons.js           # Builds dist/icons.json
 ├── wrangler.toml            # Cloudflare Worker config
 └── package.json
 
@@ -117,10 +117,10 @@ If the icon fails to render, check for `xlink:href` references without a declare
 
 ### Endpoints
 
-- `/icons` — handled by `src/icons.js`
-- `/card` — handled by `src/card/` modules
+- `/icons` — handled by `src/modules/icons/renderer.js`
+- `/card` — handled by `src/modules/cards/` modules
 
-Shared helpers (validation, escaping, color utilities) live in `src/utils.js`.
+Shared helpers (validation, escaping, color utilities) live in `src/shared/utils.js`.
 
 ### Before you start
 
