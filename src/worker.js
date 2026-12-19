@@ -25,6 +25,8 @@ import {
 import { generateCard } from './modules/cards/index.js';
 import { fetchImageAsDataUri } from './modules/cards/image-fetcher.js';
 
+import { svgHeaders } from './shared/http.js';
+
 // Rate limiting
 const RATE_LIMIT_MAX = 100;
 const RATE_LIMIT_WINDOW_MS = 60_000;
@@ -53,16 +55,6 @@ function isRateLimited(ip) {
   }
   entry.count += 1;
   return entry.count > RATE_LIMIT_MAX;
-}
-
-// Response headers
-function svgHeaders(cacheSeconds) {
-  return {
-    'Content-Type': 'image/svg+xml; charset=utf-8',
-    'Cache-Control': `public, max-age=${cacheSeconds}`,
-    'Access-Control-Allow-Origin': '*',
-    'X-Content-Type-Options': 'nosniff',
-  };
 }
 
 // Query param with short alias
