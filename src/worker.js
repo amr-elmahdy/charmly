@@ -6,7 +6,7 @@ import {
   validateNumber,
   validateHexColor,
   validateBoolean,
-} from './utils.js';
+} from './shared/utils.js';
 import {
   buildSvg,
   DEFAULT_SIZE,

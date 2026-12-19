@@ -4,7 +4,7 @@
 // Font measurement is approximate (character-count based).
 // ============================================================
 
-import { escapeXml, wrapText, validateHexColor } from '../utils.js';
+import { escapeXml, wrapText, validateHexColor } from '../shared/utils.js';
 
 // ---- Font sizes ----
 const TITLE_FONT_SIZE = 24;

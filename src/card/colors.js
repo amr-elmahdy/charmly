@@ -2,7 +2,7 @@
 // Card colors module
 // ============================================================
 
-import { validateHexColor } from '../utils.js';
+import { validateHexColor } from '../shared/utils.js';
 
 // Default colors
 export const DEFAULT_COLORS = ['#5865F2', '#1a1d2e'];

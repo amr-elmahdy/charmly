@@ -3,7 +3,7 @@
 // ============================================================
 
 import icons from '../../dist/icons.json' assert { type: 'json' };
-import { escapeXml } from '../utils.js';
+import { escapeXml } from '../shared/utils.js';
 import { alignX } from './layout.js';
 
 // Shared
