@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const iconsDir = path.join(__dirname, 'icons');
-const distDir = path.join(__dirname, 'dist');
+const iconsDir = path.join(__dirname, '..', 'icons');
+const distDir = path.join(__dirname, '..', 'dist');
 
 // Create dist directory if it doesn't exist
 if (!fs.existsSync(distDir)) {

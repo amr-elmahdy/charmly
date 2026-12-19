@@ -5,4 +5,5 @@ compatibility_date = "2024-01-01"
 preview_urls = true
 
 [build]
-command = "node build-icons.js"
+command = "npm run build"
+watch_dir = ["icons"]
