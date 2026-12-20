@@ -149,7 +149,7 @@ describe('fetchImageAsDataUri', () => {
 
     const result = await fetchImageAsDataUri('https://example.com/a.png');
 
-    assert.match(result, /^data:image\\/png;base64,/);
+    assert.ok(result.startsWith('data:image/png;base64,'));
     const decoded = Buffer.from(result.split(',')[1], 'base64');
     assert.deepEqual([...decoded], [...bytes]);
   });
