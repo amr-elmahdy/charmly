@@ -4,7 +4,8 @@
   "scripts": {
     "build": "node scripts/build-icons.js",
     "dev": "wrangler dev --live-reload",
-    "preview": "npm run build && wrangler versions upload --preview-alias staging"
+    "preview": "npm run build && wrangler versions upload --preview-alias staging",
+    "test": "node --test tests/*.test.js"
   },
   "description": "<div align=\"center\">",
   "main": "build-icons.js",
