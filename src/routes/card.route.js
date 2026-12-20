@@ -2,7 +2,7 @@
 // /card route — parameter extraction and response handling.
 // ============================================================
 
-import { generateCard } from '../modules/cards/index.js';
+import { generateCard, validateCardParams } from '../modules/cards/index.js';
 import { fetchImageAsDataUri } from '../modules/cards/image-fetcher.js';
 import { svgHeaders } from '../shared/http.js';
 
@@ -29,11 +29,26 @@ export async function handleCard(url) {
   const titleLine = getParam(url.searchParams, 'titleline', 'tl');
   const descColor = getParam(url.searchParams, 'desccolor', 'dc');
   const descSize = getParam(url.searchParams, 'descsize', 'ds');
+  
+  // 1) Validate ALL params before any image fetch
+  const validation = validateCardParams({
+    title, desc, size, imageSize, corner, colour, img, imgmerge,
+    titleColor, titleLine, descColor, descSize, tr, br, bl,
+  });
+  if (validation.error) {
+    return new Response(validation.error, {
+      status: 400,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  }
+  
+  // 2) Only after validation passes, fetch the image
   let finalImageUrl = img;
   if (!img.startsWith('data:')) {
     const dataUri = await fetchImageAsDataUri(img);
     if (dataUri) finalImageUrl = dataUri;
   }
+  
   const result = await generateCard({
     title,
     desc,

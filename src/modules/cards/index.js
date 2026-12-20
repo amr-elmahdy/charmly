@@ -1,4 +1,5 @@
 // ============================================================
+// ============================================================
 // Card generation — entry point.
 // Composes the final SVG from layout + colors + content + widgets.
 //
@@ -29,10 +30,12 @@ import { renderWidget, measureWidget } from './widgets.js';
 import { fetchRepoData, fetchLatestRelease } from './github.js';
 
 // ============================================================
-// Public API
+// Validation
+// Extracted so the route can run it BEFORE fetching the image.
+// Returns { error } on failure, or { parsed: {...} } on success.
 // ============================================================
 
-export async function generateCard({
+export function validateCardParams({
   title,
   desc,
   size,
@@ -124,6 +127,49 @@ export async function generateCard({
   if (blWidget && blWidget.error) {
     return { error: `"bottomleft": ${blWidget.error}` };
   }
+
+  return {
+    parsed: {
+      vSize,
+      vImageSize,
+      vCorner,
+      vMerge,
+      vDescSize,
+      vTitleColor,
+      vDescColor,
+      colors,
+      trWidget,
+      brWidget,
+      blWidget,
+    },
+  };
+}
+
+// ============================================================
+// Public API
+// ============================================================
+
+export async function generateCard(params) {
+  const validation = validateCardParams(params);
+  if (validation.error) {
+    return { error: validation.error };
+  }
+
+  const {
+    vSize,
+    vImageSize,
+    vCorner,
+    vMerge,
+    vDescSize,
+    vTitleColor,
+    vDescColor,
+    colors,
+    trWidget,
+    brWidget,
+    blWidget,
+  } = validation.parsed;
+
+  const { title, desc, img, titleLine } = params;
 
   // ---- Resolve widget data (parallel) ----
   const [trData, brData, blData] = await Promise.all([
